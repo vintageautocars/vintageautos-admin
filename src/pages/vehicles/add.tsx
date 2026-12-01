@@ -331,7 +331,7 @@ function Step1Details({ onComplete }: { onComplete: (v: Vehicle) => void }) {
 
       </div>
 
-      <Field label="Daily rate (₦)" error={errors.dailyRate?.message}
+      <Field label="Proposed rental rate (₦)" error={errors.dailyRate?.message}
         hint="Rental price per day in Nigerian Naira.">
         <div className="flex items-center gap-2">
           <span className="text-sm font-medium shrink-0">₦</span>
