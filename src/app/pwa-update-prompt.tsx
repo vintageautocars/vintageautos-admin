@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
-import { toast } from 'sonner';
 
 export function PwaUpdatePrompt() {
   const {
@@ -9,12 +8,7 @@ export function PwaUpdatePrompt() {
   } = useRegisterSW();
 
   useEffect(() => {
-    if (!needRefresh) return;
-    toast.info('Updating to the latest version…', { duration: 2500 });
-    const timer = setTimeout(() => {
-      void updateServiceWorker(true);
-    }, 2500);
-    return () => clearTimeout(timer);
+    if (needRefresh) void updateServiceWorker(true);
   }, [needRefresh, updateServiceWorker]);
 
   return null;
