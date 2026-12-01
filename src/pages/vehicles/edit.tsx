@@ -355,7 +355,7 @@ function Step2Photos({ vehicle, onBack, onContinue }: {
                   type="button"
                   onClick={() => handleDeletePhoto(photo.id)}
                   disabled={busy}
-                  className="absolute top-1 right-1 size-6 flex items-center justify-center rounded-full bg-destructive/80 text-white opacity-0 group-hover:opacity-100 transition-opacity disabled:pointer-events-none"
+                  className="absolute top-1 right-1 size-6 flex items-center justify-center rounded-full bg-destructive/90 text-white opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity disabled:pointer-events-none"
                 >
                   <Trash2 className="size-3" />
                 </button>
@@ -373,7 +373,7 @@ function Step2Photos({ vehicle, onBack, onContinue }: {
               <div key={item.previewUrl} className="relative aspect-square rounded-lg overflow-hidden bg-muted group">
                 <img src={item.previewUrl} alt="" className="size-full object-cover" />
                 <button type="button" onClick={() => removePending(i)} disabled={busy}
-                  className="absolute top-1 right-1 size-5 flex items-center justify-center rounded-full bg-black/60 text-white opacity-0 group-hover:opacity-100 transition-opacity disabled:pointer-events-none">
+                  className="absolute top-1 right-1 size-5 flex items-center justify-center rounded-full bg-black/70 text-white opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity disabled:pointer-events-none">
                   <X className="size-3" />
                 </button>
               </div>
