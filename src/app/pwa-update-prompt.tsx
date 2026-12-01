@@ -9,12 +9,12 @@ export function PwaUpdatePrompt() {
   } = useRegisterSW();
 
   useEffect(() => {
-    if (needRefresh) {
-      toast.info('A new version is available', {
-        duration: Infinity,
-        action: { label: 'Reload', onClick: () => void updateServiceWorker(true) },
-      });
-    }
+    if (!needRefresh) return;
+    toast.info('Updating to the latest version…', { duration: 2500 });
+    const timer = setTimeout(() => {
+      void updateServiceWorker(true);
+    }, 2500);
+    return () => clearTimeout(timer);
   }, [needRefresh, updateServiceWorker]);
 
   return null;

@@ -3,8 +3,28 @@ import { cleanupOutdatedCaches, precacheAndRoute } from 'workbox-precaching';
 
 declare const self: ServiceWorkerGlobalScope;
 
+// Take over existing tabs as soon as a new deploy lands.
+self.addEventListener('install', () => {
+  self.skipWaiting();
+});
+self.addEventListener('activate', (event) => {
+  event.waitUntil(self.clients.claim());
+});
+
 cleanupOutdatedCaches();
 precacheAndRoute(self.__WB_MANIFEST);
+
+// Navigation requests always go to the network so admins get fresh HTML on
+// reload; precached chunks still load instantly because their URLs are hashed.
+self.addEventListener('fetch', (event) => {
+  if (event.request.mode !== 'navigate') return;
+  event.respondWith(
+    fetch(event.request).catch(
+      () =>
+        caches.match('/index.html').then((r) => r ?? Response.error()) as Promise<Response>,
+    ),
+  );
+});
 
 self.addEventListener('push', (event) => {
   if (!event.data) return;
@@ -12,8 +32,8 @@ self.addEventListener('push', (event) => {
   event.waitUntil(
     self.registration.showNotification(data.title, {
       body: data.body,
-      icon: '/icons/icon-192x192.png',
-      badge: '/icons/icon-192x192.png',
+      icon: '/icon.png',
+      badge: '/icon.png',
       data: { url: data.url },
     }),
   );

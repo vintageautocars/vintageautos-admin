@@ -12,8 +12,8 @@ export default defineConfig({
       strategies: 'injectManifest',
       srcDir: 'src',
       filename: 'sw.ts',
-      registerType: 'prompt',
-      includeAssets: ['favicon.ico', 'icons/*.png'],
+      registerType: 'autoUpdate',
+      includeAssets: ['favicon.ico', 'icon.png'],
       manifest: {
         name: 'Vintage Cars of Lagos Admin',
         short_name: 'VCOL Admin',
@@ -23,9 +23,8 @@ export default defineConfig({
         display: 'standalone',
         start_url: '/',
         icons: [
-          { src: '/icons/icon-192x192.png', sizes: '192x192', type: 'image/png' },
-          { src: '/icons/icon-512x512.png', sizes: '512x512', type: 'image/png' },
-          { src: '/icons/icon-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: '/icon.png', sizes: '512x512', type: 'image/png' },
+          { src: '/icon.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       injectManifest: {
