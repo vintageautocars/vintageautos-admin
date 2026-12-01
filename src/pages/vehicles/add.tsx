@@ -21,8 +21,10 @@ import {
   Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList,
 } from '@/components/ui/command';
 import { OwnerCombobox } from '@/components/shared/owner-combobox';
+import { LeaveWarningDialog } from '@/components/shared/leave-warning-dialog';
 import { useCategories } from '@/hooks/use-categories';
 import { useMakes, useModels, generateYears } from '@/hooks/use-car-catalog';
+import { useLeaveWarning } from '@/hooks/use-leave-warning';
 import api from '@/lib/api';
 import { vehicleKeys } from '@/lib/query-keys';
 import { useQueryClient } from '@tanstack/react-query';
@@ -215,9 +217,11 @@ function Step1Details({ onComplete }: { onComplete: (v: Vehicle) => void }) {
   const models = modelsData ?? [];
   const [yearOptions, setYearOptions]                 = useState<number[]>([]);
 
-  const { register, control, handleSubmit, setValue, formState: { errors, isSubmitting } } = useForm<FormData>({
+  const { register, control, handleSubmit, setValue, formState: { errors, isSubmitting, isDirty } } = useForm<FormData>({
     resolver: zodResolver(schema),
   });
+
+  const leave = useLeaveWarning(isDirty && !isSubmitting);
 
   async function onSubmit(data: FormData) {
     try {
@@ -229,6 +233,13 @@ function Step1Details({ onComplete }: { onComplete: (v: Vehicle) => void }) {
   }
 
   return (
+    <>
+    <LeaveWarningDialog
+      open={leave.pendingHref !== null}
+      onCancel={leave.cancel}
+      onConfirm={leave.confirm}
+      description="You've entered vehicle details that haven't been saved. If you leave now, this information will be lost."
+    />
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       <Field label="Partner" error={errors.ownerId?.message}>
         <Controller name="ownerId" control={control} render={({ field }) => (
@@ -374,6 +385,7 @@ function Step1Details({ onComplete }: { onComplete: (v: Vehicle) => void }) {
         </Button>
       </div>
     </form>
+    </>
   );
 }
 

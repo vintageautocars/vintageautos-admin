@@ -10,6 +10,8 @@ import {
   ImagePlus, Loader2, Save, Trash2, X,
 } from 'lucide-react';
 import { PageHeader } from '@/components/shared/page-header';
+import { LeaveWarningDialog } from '@/components/shared/leave-warning-dialog';
+import { useLeaveWarning } from '@/hooks/use-leave-warning';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -145,7 +147,7 @@ function Step1Details({ vehicle, onComplete }: {
     vehicle.dailyRate ? formatNaira(String(vehicle.dailyRate)) : ''
   );
 
-  const { register, control, handleSubmit, setValue, formState: { errors, isSubmitting } } = useForm<FormValues>({
+  const { register, control, handleSubmit, setValue, formState: { errors, isSubmitting, isDirty } } = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: {
       name:         vehicle.name,
@@ -160,6 +162,8 @@ function Step1Details({ vehicle, onComplete }: {
     },
   });
 
+  const leave = useLeaveWarning(isDirty && !isSubmitting);
+
   async function onSubmit(data: FormValues) {
     const updated = await updateVehicle({
       id: vehicle.id,
@@ -169,6 +173,13 @@ function Step1Details({ vehicle, onComplete }: {
   }
 
   return (
+    <>
+    <LeaveWarningDialog
+      open={leave.pendingHref !== null}
+      onCancel={leave.cancel}
+      onConfirm={leave.confirm}
+      description="You have unsaved changes to this vehicle. If you leave now, your edits will be lost."
+    />
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       <Field label="Vehicle name" error={errors.name?.message}>
         <Input placeholder="e.g. 1965 Mercedes-Benz 230 SL" {...register('name')} />
@@ -259,6 +270,7 @@ function Step1Details({ vehicle, onComplete }: {
         </Button>
       </div>
     </form>
+    </>
   );
 }
 
